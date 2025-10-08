@@ -1,0 +1,8 @@
+from fastapi import Depends, HTTPException
+
+def get_current_user():
+    # This is a placeholder for future authentication logic (JWT, OAuth2, etc.)
+    # For now, it always returns a demo user.
+    return {"username": "demo"}
+
+# If you want to add real authentication later, you can integrate FastAPI OAuth2PasswordBearer or JWT libraries.

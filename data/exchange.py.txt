@@ -1,0 +1,8 @@
+import ccxt
+
+def fetch_prices(symbol, exchange_name, limit=100):
+    exchange_class = getattr(ccxt, exchange_name)
+    exchange = exchange_class()
+    ohlcv = exchange.fetch_ohlcv(symbol, timeframe='1m', limit=limit)
+    close_prices = [x[4] for x in ohlcv]
+    return close_prices

@@ -1,0 +1,4 @@
+def fetch_sentiment(symbol):
+    # Placeholder for real sentiment analysis (Twitter, Reddit, etc.)
+    # Return score between -1 (bearish) and 1 (bullish)
+    return {"score": 0.4}

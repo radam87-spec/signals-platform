@@ -1,0 +1,7 @@
+from signals.ensemble_signals import generate_ensemble_signal
+
+def test_generate_ensemble_signal():
+    prices = [100, 102, 101, 103, 105, 110, 115, 112, 120, 125, 130, 128, 126, 124, 122]
+    features = {"sentiment": 0.7, "trend": "up"}
+    signal = generate_ensemble_signal(prices, features)
+    assert signal in ["BUY", "SELL", "HOLD"]

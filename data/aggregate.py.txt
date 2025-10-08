@@ -1,0 +1,15 @@
+from data.exchange import fetch_prices
+from data.sentiment import fetch_sentiment
+from data.onchain import fetch_onchain_stats
+
+def get_full_market_features(symbol, exchange):
+    prices = fetch_prices(symbol, exchange)
+    sentiment = fetch_sentiment(symbol)
+    onchain = fetch_onchain_stats(symbol)
+    features = {
+        "prices": prices,
+        "sentiment": sentiment["score"],
+        "trend": "up" if prices[-1] > prices[-2] else "down",
+        "onchain": onchain
+    }
+    return features

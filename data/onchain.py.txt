@@ -1,0 +1,3 @@
+def fetch_onchain_stats(symbol):
+    # Placeholder for on-chain data provider integration
+    return {"active_wallets": 12345, "large_transfers": 3}

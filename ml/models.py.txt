@@ -1,0 +1,9 @@
+def ml_predict_signal(features):
+    # Placeholder for real ML inference
+    # Integrate scikit-learn, TensorFlow, or PyTorch here
+    if features.get("sentiment") > 0.5 and features.get("trend") == "up":
+        return "BUY"
+    elif features.get("sentiment") < -0.5 and features.get("trend") == "down":
+        return "SELL"
+    else:
+        return "HOLD"

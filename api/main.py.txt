@@ -1,0 +1,18 @@
+from fastapi import FastAPI, Depends, HTTPException
+from pydantic import BaseModel
+from signals.ensemble_signals import generate_ensemble_signal
+from data.aggregate import get_full_market_features
+from auth.auth import get_current_user
+
+app = FastAPI()
+
+class SignalRequest(BaseModel):
+    symbol: str
+    exchange: str
+
+@app.post("/signal")
+def get_signal(req: SignalRequest, user=Depends(get_current_user)):
+    features = get_full_market_features(req.symbol, req.exchange)
+    prices = features["prices"]
+    signal = generate_ensemble_signal(prices, features)
+    return {"symbol": req.symbol, "exchange": req.exchange, "signal": signal, "features": features}

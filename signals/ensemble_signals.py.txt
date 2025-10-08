@@ -1,0 +1,19 @@
+import talib
+import numpy as np
+from ml.models import ml_predict_signal
+
+def generate_ensemble_signal(prices, features):
+    arr = np.array(prices)
+    rsi = talib.RSI(arr, timeperiod=14)
+    macd, _, _ = talib.MACD(arr)
+    boll_upper, boll_middle, boll_lower = talib.BBANDS(arr)
+    ta_signal = "HOLD"
+    if rsi[-1] < 30 and macd[-1] > 0 and arr[-1] < boll_lower[-1]:
+        ta_signal = "BUY"
+    elif rsi[-1] > 70 and macd[-1] < 0 and arr[-1] > boll_upper[-1]:
+        ta_signal = "SELL"
+    ml_signal = ml_predict_signal(features)
+    if ta_signal == ml_signal:
+        return ta_signal
+    else:
+        return "HOLD"
